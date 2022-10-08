@@ -33,7 +33,7 @@ Most developers use a VPS (Virtual Private Servers) or a shared hosting provider
 
 **Shared Hosting* is the cheapest hosting solution, where you purchase a user account without admin privileges. Your account is installed on a server together with many customers' accounts.
 
-*Virtual Private Server* is a term used by hosting providers to describe a virtual machine for rent. When you purchase a VPS instance, it is a full VM hosted together with other VPS instances on a shared host machine. You have full root privileges and your own operating system and can be upgraded instantly (that is you can add more RAM and CPU with a click of a button).
+*Virtual Private Server* is a term used by hosting providers to describe a virtual machine for rent. When you purchase a VPS instance, it is a full VM hosted with other VPS instances on a shared host machine. You have full root privileges and your own operating system and can be upgraded instantly (that is, you can add more RAM and CPU with a click of a button).
 
 *Dedicated Server* is a machine with only you as the admin user with full root privileges and your own operating system. You are not sharing instances with customers.
 
@@ -41,7 +41,7 @@ A single server configuration will work for small sites but will not be suitable
 
 * Your user base grows, thereby increasing traffic. Each user creates additional loads on the servers and serving each user consumes more resources, including memory, CPU time, and disk I/O.
 
-* Your database grows as you continue to add more data. As this happens, your database queries begin to slow down due to extra CPU, memory, and I/O requirements.
+* Your database grows as you continue to add more data. As this happens, your database queries slow down due to extra CPU, memory, and I/O requirements.
 
 * You extend your system by adding new functionality, which makes user interactions require more system resources.
 
@@ -49,7 +49,30 @@ When your application starts reaching the limits of your server, you need to dec
 
 ## Scaling Vertically
 
-Vertical Scaling is accomplished by upgrading the hardware and/or network throughput. It is often the simplest solution but after a certain point, the price increase is not financially worth it. Even if money is not a limiting factor, the technology may not be available to support your required scale.
+Vertical Scaling is accomplished by upgrading the hardware and/or network throughput. It is often the most straightforward solution but after a certain point, the price increase is not financially worth it. Even if money is not a limiting factor, the software and hardware technology may not be available to support your required scale. Some operating systems and databases can prevent you from scaling vertically beyond a certain point. 
 
 There are a number of ways to scale vertically:
 
+* Adding more I/O Capacity by adding more hard drives in RAID arrays.
+* Improving I/O access time by switching to solid-state drives (SSDs).
+* Reducing I/O Operations by increasing RAM.
+* Improving network throughput by upgrading network interfaces or installing additional ones.
+* Switching to servers with more processors or more virtual cores. 
+
+
+
+```
+              ========>     Single
+   Customer   ========>     Server
+              ========>   (Stronger)
+      |
+      |
+      v
+
+     DNS
+```
+
+| Notation  | Traffic Volumes  |
+| --------- | ---------------- |
+|    -->    |   Light, UDP     |
+|    ==>    |   Very Heavy     |
