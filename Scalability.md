@@ -96,4 +96,18 @@ More CPUs and more virtual cores allows for more processes to execute at the sam
 
 ## Isolation of Services
 
-At the early stages of scale evolution, vertical scaling is not necessarily the only option. You can separate services (such as web server, database server, FTP, Cache, etc.) into different VPSs or dedicated servers. 
+At the early stages of scale evolution, vertical scaling is not necessarily the only option. You can separate services (such as web server, database server, FTP/SFTP, Cache, etc.) into different VPSs or dedicated servers. 
+
+```
+                                    Data Center
+                 ========>     M1 (Web Server)  
+   Customer(s)   ========>     M2 (postgres DB server)
+                 ========>     M3 (Redis Cache)   ...
+      |
+      |
+      v
+
+     DNS
+```
+
+Isolation of services is a great next step for a single-server setup, as you can distribute the load among more machines than before and scale each of them vertically as needed. The core concept behind the isolation of services is that you should try to split your monolithic web application into a set of distinct functional parts and host them independently.  The process of dividing a system based on functionally to scale it independently is called functional partitioning. 
