@@ -8,11 +8,11 @@ A well-scaled system can (1) handles more data, (2) handle higher concurrency le
 
 Scalability and Performance *are not the same*. Scalability measures how many jobs a system can handle and whether the number of jobs it can handle can grow or shrink. Performance measures how long it takes to perform a task and how many tasks it can perform in a given period.
 
-Scalability also has a business-oriented perspective. A system design engineer must also consider the labor resources of a company, their expertise, and the cost of hiring, training, and keeping the labor force. Larger teams also have an increased need for communication to coordinate well, and this can slow down growth. A tight system from a business perspective is valuable.
+Scalability also has a business-oriented perspective. A lean and tight system from a business perspective is valuable. A system design engineer must also consider a company's labor resources, expertise, and the cost of hiring, training, and keeping the labor force. Larger teams also have an increased need for communication to coordinate well, and this can slow down growth.
 
 ## Single Server Configuration
 
-The simplest system for a website, is usually used for a hobby site, or sites that don't expect a lot of user growth and data. 
+A Single Server is the most straightforward system for a website and is usually used for a hobby site or sites that don't expect a lot of user growth and data. 
 
 ```
 
@@ -22,12 +22,37 @@ The simplest system for a website, is usually used for a hobby site, or sites th
       v
      DNS
 
+```
 
 | Traffic Volumes  |
 | ---------------- |
 | -->  Light, UDP  |
 | ==>  Very Heavy  |
 
-```
-
 Most developers use a VPS (Virtual Private Servers) or a shared hosting provider to deploy a site. They can use a dedicated server if necessary.
+
+**Definition:**
+
+**Shared Hosting* is the cheapest hosting solution, where you purchase a user account without admin privileges. Your account is installed on a server together with many customers' accounts.
+
+*Virtual Private Server* is a term used by hosting providers to describe a virtual machine for rent. When you purchase a VPS instance, it is a full VM hosted together with other VPS instances on a shared host machine. You have full root privileges and your own operating system and can be upgraded instantly (that is you can add more RAM and CPU with a click of a button).
+
+*Dedicated Server* is a machine with only you as the admin user with full root privileges and your own operating system. You are not sharing instances with customers.
+
+A single server configuration will work for small sites but will not be suitable when:
+
+* Your user base grows, thereby increasing traffic. Each user creates additional loads on the servers and serving each user consumes more resources, including memory, CPU time, and disk I/O.
+
+* Your database grows as you continue to add more data. As this happens, your database queries begin to slow down due to extra CPU, memory, and I/O requirements.
+
+* You extend your system by adding new functionality, which makes user interactions require more system resources.
+
+When your application starts reaching the limits of your server, you need to decide how you want to scale. You can scale either vertically or horizontally. 
+
+## Scaling Vertically
+
+Vertical Scaling is accomplished by upgrading the hardware and/or network throughput. It is often the simplest solution but after a certain point, the price increase is not financially worth it. Even if money is not a limiting factor, the technology may not be available to support your required scale.
+
+There are a number of ways to scale vertically:
+
+* 
