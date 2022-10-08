@@ -76,7 +76,7 @@ When streaming media files like video and audio, greater network throughput is v
 
 More CPUs and more virtual cores allows for more processes to execute at the same time. This results in fewer context switching as well.
 
-**Context switch** is the process of storing the state of a process or thread, so that it can be restored and resume execution at a later point, and then restoring a different, previously saved, state. This allows multiple processes to share a single CPU, and is an essential feature of a multitasking OS.
+> **Context switch** is the process of storing the state of a process or thread, so that it can be restored and resume execution at a later point, and then restoring a different, previously saved, state. This allows multiple processes to share a single CPU, and is an essential feature of a multitasking OS.
 
 ```
               ========>     Single
@@ -89,10 +89,7 @@ More CPUs and more virtual cores allows for more processes to execute at the sam
      DNS
 ```
 
-| Notation  | Traffic Volumes  |
-| --------- | ---------------- |
-|    -->    |   Light, UDP     |
-|    ==>    |   Very Heavy     |
+
 
 ## Isolation of Services
 
@@ -110,4 +107,30 @@ At the early stages of scale evolution, vertical scaling is not necessarily the 
      DNS
 ```
 
-Isolation of services is a great next step for a single-server setup, as you can distribute the load among more machines than before and scale each of them vertically as needed. The core concept behind the isolation of services is that you should try to split your monolithic web application into a set of distinct functional parts and host them independently.  The process of dividing a system based on functionally to scale it independently is called functional partitioning. 
+Isolation of services is a great next step for a single-server setup, as you can distribute the load among more machines than before and scale each of them vertically as needed. The core concept behind the isolation of services is that you should try to split your monolithic web application into a set of distinct functional parts and host them independently.  The process of dividing a system based on functionally to scale it independently is called *functional partitioning*. 
+
+## Content Delivery Network (CDN): Scalability for Static Content
+
+As applications grows and get more customers, it is beneficial to offload static content (such as audio/video files, images, css, etc.) to a third party CDN service. 
+
+> A CDN is a hosted service that takes care of global distribution of static files like images, javascript files, CSS files, audio and video files. It works as a HTTP Proxy. A customer who visits your webpage first connects to one of the servers owned by the CDN provider instead of your servers. If the CDN does not have the requested content, it asks your server for it and caches it from then on. Once the file is cached, subsequent clients are served without contacting your servers at all.
+
+By integrating you web app with a CDN provider, you can significantly reduce the amount of bandwidth your servers need. You may also need fewer web servers to serve your web app's static content. And finally, your customers may benefit from better resource locality as CDN's are usually global companies with data centers located all around the world. CDN's are also designed with a specific purpose and therefore, these companies have optimized their system for this purpose.
+
+```
+
+Data Center  <===2===   Customer(s)   ===3===> CDN
+                           |
+                           1
+                           |
+                           v
+                          DNS
+```
+
+| Notation  | Traffic Volumes  |
+| --------- | ---------------- |
+|    -->    |   Light, UDP     |
+|    ==>    |   Very Heavy     |
+
+## Distributing the Traffice: Horizontal Scalability
+
