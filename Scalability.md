@@ -15,19 +15,17 @@ Scalability also has a business-oriented perspective. A lean and tight system fr
 A Single Server is the most straightforward system for a website and is usually used for a hobby site or sites that don't expect a lot of user growth and data. 
 
 ```
-
    Customer   ========>  Single Server
       |
       |
       v
      DNS
-
 ```
 
-| Traffic Volumes  |
-| ---------------- |
-| -->  Light, UDP  |
-| ==>  Very Heavy  |
+| Notation  | Traffic Volumes  |
+| --------- | ---------------- |
+|    -->    |   Light, UDP     |
+|    ==>    |   Very Heavy     |
 
 Most developers use a VPS (Virtual Private Servers) or a shared hosting provider to deploy a site. They can use a dedicated server if necessary.
 
@@ -55,4 +53,3 @@ Vertical Scaling is accomplished by upgrading the hardware and/or network throug
 
 There are a number of ways to scale vertically:
 
-* 
