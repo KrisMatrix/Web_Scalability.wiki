@@ -4,7 +4,10 @@
 
 Scalability usually means an ability to handle more users, clients, data, transactions, or requests without affecting user experience. A flexible system can be scaled up or down relatively cheaply and quickly.
 
-A well-scaled system can (1) handles more data, (2) handle higher concurrency levels, and (3) handle higher interaction rates.
+A well-scaled system can:
+1. handles more data, 
+2. handle higher concurrency levels, and 
+3. handle higher interaction rates.
 
 Scalability and Performance *are not the same*. Scalability measures how many jobs a system can handle and whether the number of jobs it can handle can grow or shrink. Performance measures how long it takes to perform a task and how many tasks it can perform in a given period.
 
@@ -54,12 +57,26 @@ Vertical Scaling is accomplished by upgrading the hardware and/or network throug
 There are a number of ways to scale vertically:
 
 * Adding more I/O Capacity by adding more hard drives in RAID arrays.
+
+RAID stands for Redundant Arrays of Independent Disks. I/O throughput and disk saturation are the main bottlenecks in DB servers. Adding more drives and setting up RAID arrays can help distribute read and write across more devices.
+
 * Improving I/O access time by switching to solid-state drives (SSDs).
+
+SSDs offer faster *random* read and write speeds. You can these decrease I/O wait times. *Sequential* reads and writes are not much faster. Unfortunately, this means databases like MySQL and Cassandra which are optimized for Sequential reads and writes, do not fare much better with SSDs.
+
 * Reducing I/O Operations by increasing RAM.
+
+More memory means more space for file system cache. This means there is more working memory for applications. This improves DB efficiency.
+
 * Improving network throughput by upgrading network interfaces or installing additional ones.
+
+When streaming media files like video and audio, greater network throughput is valuable.
+
 * Switching to servers with more processors or more virtual cores. 
 
+More CPUs and more virtual cores allows for more processes to execute at the same time. This results in fewer context switching as well.
 
+**Context switch** is the process of storing the state of a process or thread, so that it can be restored and resume execution at a later point, and then restoring a different, previously saved, state. This allows multiple processes to share a single CPU, and is an essential feature of a multitasking OS.
 
 ```
               ========>     Single
@@ -76,3 +93,7 @@ There are a number of ways to scale vertically:
 | --------- | ---------------- |
 |    -->    |   Light, UDP     |
 |    ==>    |   Very Heavy     |
+
+## Isolation of Services
+
+At the early stages of scale evolution, vertical scaling is not necessarily the only option. You can separate services (such as web server, database server, FTP, Cache, etc.) into different VPSs or dedicated servers. 
