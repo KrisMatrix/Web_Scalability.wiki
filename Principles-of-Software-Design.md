@@ -49,10 +49,48 @@ Coding to contact (or coding to the interface) is a design principle where we de
 
 Diagrams are a useful means of conveying a system design.
 
+### Use Case Diagram
+
+A simplified map defining who users of the system are and what operations they need to perform. Use case diagrams are not connected with technical solutions, but with business requirements and are a great way to distill key facts about both new features and those business requirements. 
+
+[[/Images/use_case_diagram.png|Use Case Diagram]]
+
 ### Class Diagrams
 
 Class diagrams present the structure of individual modules. A class diagram typically includes interfaces, classes, key method names, and relationships between different elements. Class diagrams are good for visualizing coupling, as each class becomes a node of a diagram.
 
-![Class Diagram][Images/class_diagram.png]
-
 [[/Images/class_diagram.png|Class Diagram]]
+
+By drawing a class diagram, you can immediately see which classes are highly coupled. The more lines that connect to each node, the more dependencies the node has.
+
+### Module Diagram
+
+Similar to class diagram, but more higher level and abstract. Display structure and dependencies but not the details of each class.
+
+[[/Images/module_diagram.png|Module Diagram]]
+
+## Single Responsibility
+
+Single responsibility at its core says your classes should have one single responsibility and no more. This greatly reduces complexity and reduces coupling.
+
+## Open-Closed Principle
+
+The principle is about creating code that does not have to be modified when requirements change or when new use cases arise. Open-Closed stands for 'open for extension and closed for modification.'
+
+## Design for Self-Healing
+
+You want to design systems for high availability and to self-heal. This means that even if some parts of the systems are facing some partial failure, the system should be resilient to not affect the behavior that the client expects.
+
+> A highly available system is a system that is expected to be available to its clients most of the time. Highly available systems are measured using the 'number of nines.' We say a system with 2 nines is available 99 percent of the time, translating to rougly 3.5 days (365 days in a year * 0.01 = 3.65 days) per year. In comparison, a system with availability of 5 nines would be available 99.999 percent of the time, which makes it unavailable only five minutes per year.
+
+Netflix's reliability engineers have a system that they dub the 'Chaos Monkey'. Netflix reliability engineers decided that the best way to prove that the system can handle failures is ot actually cause them on an ongoing basis and observe how the system responds.
+
+Another high availability concept is called Crash-Only. This method says the system should always be ready to crash, and whenever it reboots, it should be able to continue to work without human interaction. This means the system needs to be able to detect its failure, fix the broken data if necessary, and start work as normal.
+
+Continuously testing different failure scenarios is a great way to improve the resilience of your system and promote high availability. In practice, ensuring high availability is mainly about removing single points of failure and graceful failover.
+
+> Single point of failure is any piece of infrastructure that is necessary for the system to work properly. 
+
+**Redundancy** is having more than one copy of each piece of data or each component of the infrastructure. Should one of the copies fail, your system can use the remaining clones to serve client's requests.
+
+**Self Healing** is a property that goes beyond graceful failure handling. It is the ability to detect and fix problems automatically without human intervention.
