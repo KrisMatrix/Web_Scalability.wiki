@@ -43,4 +43,14 @@ There are a number of reasons developers repeatedly waste time:
 
 Coding to contact (or coding to the interface) is a design principle where we decouple clients from providers.
 
-> A contract is a set of rules that the provider of the functionality agrees to fulfill. It defines a bunch of things that clients of the code may assume and depends upon. It dictates how a piece of software can be used and what functionality is available, but does not require clients to know how this functionality is implemented. 
+> A contract is a set of rules that the provider of the functionality agrees to fulfill. It defines a bunch of things that clients of the code may assume and depends upon. It dictates how a piece of software can be used and what functionality is available, but does not require clients to know how this functionality is implemented.
+
+## Draw Diagrams
+
+Diagrams are a useful means of conveying a system design.
+
+### Class Diagrams
+
+Class diagrams present the structure of individual modules. A class diagram typically includes interfaces, classes, key method names, and relationships between different elements. Class diagrams are good for visualizing coupling, as each class becomes a node of a diagram.
+
+![Class Diagram][Images/class_diagram.png]
