@@ -54,3 +54,5 @@ Diagrams are a useful means of conveying a system design.
 Class diagrams present the structure of individual modules. A class diagram typically includes interfaces, classes, key method names, and relationships between different elements. Class diagrams are good for visualizing coupling, as each class becomes a node of a diagram.
 
 ![Class Diagram][Images/class_diagram.png]
+
+[[/Images/class_diagram.png|Class Diagram]]
