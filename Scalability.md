@@ -144,11 +144,12 @@ You don't have to engineer your system to scale horizontally from the get go, bu
 |           Data Center             |
 | --------------------------------- |
 |          Web Server(s)            |
-|          DB Server(s)             |   <============        Customer(s)       ===========>   CDN 
+|          DB Server(s)             |   <=====2======        Customer(s)       =====3=====>   CDN 
 |          Cache(s)                 |                            |
-| --------------------------------- |                            |
-|  Components within your data      |                            v
-|  center scale horizontally        |                           DNS 
+| --------------------------------- |                            1
+|  Components within your data      |                            |
+|  center scale horizontally        |                            v
+                                                                DNS 
 
 ```
 
@@ -159,3 +160,24 @@ You don't have to engineer your system to scale horizontally from the get go, bu
 Large website may require scaling where we now have multiple data centers each with their own servers. These data centers can exists in different building, in different states, countries and continents. Once you have millions of users spread across the globe, you will require more than a single data center. While a single data center can serve a client anywhere in the world, they may get a poor experience due to the latency involved transporting data/packets across the globe. It is better for the client to ping the data center closest to them. GeoDNS helps with this. 
 
 > GeoDNS is a DNS service that allows domain names to be resolved to IP addresses based on the location of the customer. Regular DNS servers receive a domain name, like example.com, and resolve it to an IP address, like 206.190.36.45. GeoDNS behaves the same way from the client's perspective. However, it may serve different IP addresses based on where the client is located. The goal is to direct the customer to the closest data center to minimize network latency.
+
+You can also use edge-cache servers located around the world to reduce network latency. Edge-cache servers are most efficient when they act as simple reverse proxy servers caching entire pages, but they can be extended to provide other services as well. 
+
+> Edge Cache is a HTTP cache server located near the customer, allowing the customer to partially cache the HTTP traffic. Requests from the customer's browser go to the edge-cache server. The server can then decide to serve the page from the cache, or it can decide to assemble the missing pieces of the page by sending background requests to your web servers. It can also decide that the page is uncacheable and delegate fully to your web servers. Edge-cache servers can serve entire pages or cache fragments of HTTP responses.
+
+
+```
+
+European Edge cache   <============      European Customers    ==============> CDN
+       |                                        |
+       |                                        |
+       v                                        v
+  Main Data Center                            GeoDNS 
+       ^                                        ^
+       |                                        |
+       |                                        |
+American Edge Cache  <=============      American Customers    ===============> CDN
+
+
+```
+
