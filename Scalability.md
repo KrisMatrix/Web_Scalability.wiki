@@ -89,8 +89,6 @@ More CPUs and more virtual cores allows for more processes to execute at the sam
      DNS
 ```
 
-
-
 ## Isolation of Services
 
 At the early stages of scale evolution, vertical scaling is not necessarily the only option. You can separate services (such as web server, database server, FTP/SFTP, Cache, etc.) into different VPSs or dedicated servers. 
@@ -132,5 +130,32 @@ Data Center  <===2===   Customer(s)   ===3===> CDN
 |    -->    |   Light, UDP     |
 |    ==>    |   Very Heavy     |
 
-## Distributing the Traffice: Horizontal Scalability
+## Distributing the Traffic: Horizontal Scalability
 
+Horizontal Scalability is accomplished by a number of methods to allow increased capacity by adding more servers. 
+
+Horizontal scaling pays off in the longer run. They tend to cost more initially because they are more complex and require more work. They also often require more experienced engineers to build and operate them. 
+
+You don't have to engineer your system to scale horizontally from the get go, but it may be smart to design your system, with that future intent so that modifications become easier. Acheiving full horizontal scaling is usually difficult and expensive. Therefore, systems should start by scaling horizontally the areas that are easiest to achieve (for example web servers and caches).
+
+```
+
+| --------------------------------- |                                                         
+|           Data Center             |
+| --------------------------------- |
+|          Web Server(s)            |
+|          DB Server(s)             |   <============        Customer(s)       ===========>   CDN 
+|          Cache(s)                 |                            |
+| --------------------------------- |                            |
+|  Components within your data      |                            v
+|  center scale horizontally        |                           DNS 
+
+```
+
+> Round-Robin DNS is a DNS server feature allowing you to resolve a single domain name to one of many IP addresses. The regular DNS server takes a domain name, like example.com, and resolves it to a single IP address, like 172.236.152.169. Thus, round-robin DNS allows you to map the domain name to multiple IP addresses, each IP poiinting to a different machine.  Each time a client asks for name resolution, DNS respons with one of the IP addresses. The goal is to direct traffic from each client to one of the web servers - different clients may be connected to different servers without realizing it. OOnce a client receives an IP address, it will only communicate with the selected server.
+
+## Scaling for a Global Audience
+
+Large website may require scaling where we now have multiple data centers each with their own servers. These data centers can exists in different building, in different states, countries and continents. Once you have millions of users spread across the globe, you will require more than a single data center. While a single data center can serve a client anywhere in the world, they may get a poor experience due to the latency involved transporting data/packets across the globe. It is better for the client to ping the data center closest to them. GeoDNS helps with this. 
+
+> GeoDNS is a DNS service that allows domain names to be resolved to IP addresses based on the location of the customer. Regular DNS servers receive a domain name, like example.com, and resolve it to an IP address, like 206.190.36.45. GeoDNS behaves the same way from the client's perspective. However, it may serve different IP addresses based on where the client is located. The goal is to direct the customer to the closest data center to minimize network latency.
